@@ -77,4 +77,7 @@ Orden de ejecucion:
 1.-Eureka-Server
 2.- Apigateway
 3.-user-service
-4.-(el orden que tu prefieras)
+4.-(de aqui en adelante ejecutar los proyectos restantes en el orden que tu prefieras)
+
+
+
