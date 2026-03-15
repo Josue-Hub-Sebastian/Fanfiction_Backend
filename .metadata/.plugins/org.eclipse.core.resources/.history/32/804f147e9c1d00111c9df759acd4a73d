@@ -1,0 +1,5 @@
+package com.fanfiction.demo.filter;
+
+public class RateLimitFilter {
+
+}

@@ -1,0 +1,5 @@
+package com.fanfiction.storyservice.securiry;
+
+public class JwtUtil {
+
+}

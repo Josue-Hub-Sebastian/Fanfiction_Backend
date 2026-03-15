@@ -1,0 +1,5 @@
+package com.fanfiction.demo.config;
+
+public class CorsConfig {
+
+}

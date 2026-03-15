@@ -1,0 +1,5 @@
+package com.fanfiction.userservice.dto;
+
+public class CollectionDTO {
+
+}

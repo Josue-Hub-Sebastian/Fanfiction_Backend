@@ -1,0 +1,70 @@
+package com.fanfiction.storyservice.controller;
+
+import com.fanfiction.storyservice.dto.*;
+import com.fanfiction.storyservice.service.StoryService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestHeader;
+import com.fanfiction.storyservice.security.JwtUtil;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/stories")
+@RequiredArgsConstructor
+public class StoryController {
+
+    private final StoryService storyService;
+
+    @PostMapping
+    public ResponseEntity<StoryResponseDTO> create(
+            @Valid @RequestBody StoryRequestDTO dto,
+            @RequestHeader(value = "X-User-Id", required = false) String userId,
+            @RequestHeader(value = "X-Username", required = false) String username) {
+        
+        // Sobrescribir lo que venga del body con lo del JWT (fuente de verdad)
+        if (userId != null) {
+            dto.setAuthorId(Long.parseLong(userId));
+        }
+        if (username != null) {
+            dto.setAuthorUsername(username);
+        }
+        return ResponseEntity.ok(storyService.create(dto));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<StoryResponseDTO>> getAll() {
+        return ResponseEntity.ok(storyService.getAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<StoryResponseDTO> getById(@PathVariable String id) {
+        return ResponseEntity.ok(storyService.getById(id));
+    }
+
+    @GetMapping("/author/{authorId}")
+    public ResponseEntity<List<StoryResponseDTO>> getByAuthor(
+            @PathVariable Long authorId) {
+        return ResponseEntity.ok(storyService.getByAuthor(authorId));
+    }
+
+    @GetMapping("/genre/{genre}")
+    public ResponseEntity<List<StoryResponseDTO>> getByGenre(
+            @PathVariable String genre) {
+        return ResponseEntity.ok(storyService.getByGenre(genre));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<StoryResponseDTO> update(
+            @PathVariable String id,
+            @Valid @RequestBody StoryRequestDTO dto) {
+        return ResponseEntity.ok(storyService.update(id, dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable String id) {
+        storyService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+}

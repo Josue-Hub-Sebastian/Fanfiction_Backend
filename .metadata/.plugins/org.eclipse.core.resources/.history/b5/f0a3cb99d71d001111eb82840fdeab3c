@@ -1,0 +1,5 @@
+package com.fanfiction.userservice.entity;
+
+public class Collection {
+
+}

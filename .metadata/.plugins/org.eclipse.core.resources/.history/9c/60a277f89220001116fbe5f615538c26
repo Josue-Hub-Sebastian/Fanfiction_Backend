@@ -1,0 +1,21 @@
+server.port=8082
+spring.application.name=story-service
+
+
+spring.mongodb.uri=
+spring.data.mongodb.auto-index-creation=true
+
+# Fix SSL Java 17
+spring.data.mongodb.ssl.enabled=true
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.fetch-registry=true
+eureka.client.register-with-eureka=true
+
+spring.profiles.active=local
+
+
+management.endpoints.web.exposure.include=health,info
+
+ #jwt.secret=fanfiction_secret_key_super_segura_2024
+jwt.secret=3hYwYzZkZkX7uYkqZV7Zf3Qm9xYwX1rYz2n4pQk5s7v9wTz8uYkqZV7Zf3Qm9xYwX1rYz2n4pQk5s7v9wTz8uYkqZV7Zf3Qm9xYwX1rYz2n4pQk5s7v9wTz8

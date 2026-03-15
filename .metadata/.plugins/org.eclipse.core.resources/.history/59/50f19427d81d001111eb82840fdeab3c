@@ -1,0 +1,5 @@
+package com.fanfiction.userservice.repository;
+
+public class CollectionRepository {
+
+}

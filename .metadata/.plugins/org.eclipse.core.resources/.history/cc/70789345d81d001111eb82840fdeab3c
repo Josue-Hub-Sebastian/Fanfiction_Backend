@@ -1,0 +1,5 @@
+package com.fanfiction.userservice.service;
+
+public class CollectionService {
+
+}

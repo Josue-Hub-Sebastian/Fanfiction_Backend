@@ -1,0 +1,29 @@
+# compilacion
+target/
+build/
+
+# dependencias
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# logs
+*.log
+
+# archivos del sistema
+.DS_Store
+Thumbs.db
+
+# variables locales
+.env
+application-local.properties
+
+# maven wrapper binarios
+.mvn/wrapper/maven-wrapper.jar
+
+# secrets
+*.key
+*.pem

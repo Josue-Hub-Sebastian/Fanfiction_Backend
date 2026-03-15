@@ -1,0 +1,12 @@
+server.port=8084
+spring.application.name=search-service
+
+spring.mongodb.uri=
+spring.mongodb.database=
+spring.data.mongodb.auto-index-creation=true
+
+eureka.client.service-url.defaultZone=
+eureka.client.fetch-registry=true
+eureka.client.register-with-eureka=true
+
+management.endpoints.web.exposure.include=health,info

@@ -1,0 +1,5 @@
+package com.fanfiction.userservice.controller;
+
+public class CollectionController {
+
+}

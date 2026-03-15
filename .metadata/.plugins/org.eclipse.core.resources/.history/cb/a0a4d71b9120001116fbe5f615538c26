@@ -1,0 +1,26 @@
+spring.application.name=api-gateway
+server.port=8080
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+
+# ── Rutas 
+spring.cloud.gateway.server.webmvc.routes[0].id=user-service
+spring.cloud.gateway.server.webmvc.routes[0].uri=http://localhost:8081
+spring.cloud.gateway.server.webmvc.routes[0].predicates[0]=Path=/api/users/**
+
+spring.cloud.gateway.server.webmvc.routes[1].id=story-service
+spring.cloud.gateway.server.webmvc.routes[1].uri=http://localhost:8082
+spring.cloud.gateway.server.webmvc.routes[1].predicates[0]=Path=/api/stories/**
+
+spring.cloud.gateway.server.webmvc.routes[2].id=comment-service
+spring.cloud.gateway.server.webmvc.routes[2].uri=http://localhost:8083
+spring.cloud.gateway.server.webmvc.routes[2].predicates[0]=Path=/api/comments/**
+
+spring.cloud.gateway.server.webmvc.routes[3].id=search-service
+spring.cloud.gateway.server.webmvc.routes[3].uri=http://localhost:8084
+spring.cloud.gateway.server.webmvc.routes[3].predicates[0]=Path=/api/search/**
+
+# ★ NUEVO — colecciones van al user-service
+spring.cloud.gateway.server.webmvc.routes[4].id=collection-service
+spring.cloud.gateway.server.webmvc.routes[4].uri=http://localhost:8081
+spring.cloud.gateway.server.webmvc.routes[4].predicates[0]=Path=/api/collections/**
